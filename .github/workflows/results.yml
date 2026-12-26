@@ -1,7 +1,7 @@
 name: Sync and release results
 on:
   schedule:
-    - cron: '17 */6 * * *'
+    - cron: '17 0 * * *'
   workflow_dispatch:
   push:
     branches: [master]

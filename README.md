@@ -64,7 +64,7 @@ If you notice a mistake or the results are not updated fast enough for your liki
 
 ### Automated fork releases
 
-The fork checks martj42/master at 00:17, 06:17, 12:17 and 18:17 UTC.
+The fork checks martj42/master daily at 00:17 UTC.
 Enable Actions on the fork and allow the workflow token to push to master
 and create releases. Run **Sync and release results** manually for the first
 snapshot. Subsequent runs also pick up CSV changes merged directly into the
