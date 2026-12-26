@@ -1,0 +1,26 @@
+name: Sync and release results
+on:
+  schedule:
+    - cron: '17 */6 * * *'
+  workflow_dispatch:
+  push:
+    branches: [master]
+    paths: ['*.csv']
+
+permissions:
+  contents: write
+concurrency: results-release
+
+jobs:
+  release:
+    if: github.repository == 'm-rossini/international_results' && github.ref == 'refs/heads/master'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: master
+          fetch-depth: 0
+      - name: Merge data and publish a verified snapshot
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: bash .github/release.sh

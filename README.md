@@ -61,3 +61,17 @@ The world's your oyster, my friend.
 ### Contribute
 
 If you notice a mistake or the results are not updated fast enough for your liking, you can fix that by submitting a pull request.
+
+### Automated fork releases
+
+The fork checks martj42/master at 00:17, 06:17, 12:17 and 18:17 UTC.
+Enable Actions on the fork and allow the workflow token to push to master
+and create releases. Run **Sync and release results** manually for the first
+snapshot. Subsequent runs also pick up CSV changes merged directly into the
+fork, including squad updates. Upstream changes outside the four shared CSVs,
+README and LICENSE stop the job for review.
+
+Each data revision gets one `data-<commit>` release with results.zip and
+SHA256SUMS. Run sha256sum -c SHA256SUMS in the download directory to verify.
+A failed merge or invalid CSV stops publication. Resolve conflicts on a
+feature branch and rerun the workflow after merging the fix.
